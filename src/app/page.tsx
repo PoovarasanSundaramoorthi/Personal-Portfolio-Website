@@ -1,364 +1,133 @@
 "use client";
 import Head from "next/head";
 import React, { useEffect, useState } from "react";
-// import resume from "../../public/resume.pdf";
+import dynamic from "next/dynamic";
 
-function Resume() {
-  const targetDate = new Date("2021-11-14");
-  const [years, setYears] = useState(0);
-  const [months, setMonths] = useState(0);
-  const [days, setDays] = useState(0);
+const VoicePipelineScene = dynamic(() => import("./VoicePipelineScene"), {
+  ssr: false,
+  loading: () => <div className="scene-loading" aria-label="Loading voice pipeline visualization">Loading pipeline…</div>,
+});
+
+const pipelineNodes = [
+  { id: "voice", label: "Voice", detail: "LiveKit · WebRTC · Twilio", skills: "Real-time voice capture and orchestration" },
+  { id: "stt", label: "Speech-to-text", detail: "Deepgram · Multi-language STT", skills: "Streaming transcription and speech settings" },
+  { id: "rag", label: "RAG", detail: "Qdrant · Dataset retrieval", skills: "Knowledge ingestion, retrieval and testing" },
+  { id: "llm", label: "LLM", detail: "OpenAI · Gemini · Bedrock", skills: "Agent configuration and multi-provider integration" },
+  { id: "tts", label: "Text-to-speech", detail: "ElevenLabs · Cartesia", skills: "Multi-language voice synthesis and dispatch" },
+  { id: "reply", label: "Reply", detail: "SSE · Socket.IO · LiveKit", skills: "Streaming chat and real-time responses" },
+];
+
+function Portfolio() {
+  const [selectedNode, setSelectedNode] = useState(pipelineNodes[3]);
+  const [webglAvailable, setWebglAvailable] = useState(true);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      const currentDate = new Date();
-      const timeDiff = Math.abs(currentDate.getTime() - targetDate.getTime());
-      const totalDays = Math.floor(timeDiff / (1000 * 3600 * 24));
-
-      const years = Math.floor(totalDays / 365);
-      const months = Math.floor((totalDays % 365) / 30);
-      const days = Math.floor((totalDays % 365) % 30);
-
-      setYears(years);
-      setMonths(months);
-      setDays(days);
-    }, 1000);
-
-    return () => clearInterval(interval);
+    try {
+      const canvas = document.createElement("canvas");
+      setWebglAvailable(Boolean(canvas.getContext("webgl2") || canvas.getContext("webgl")));
+    } catch {
+      setWebglAvailable(false);
+    }
   }, []);
+
   return (
-    <html>
-      <Head>
-        <title>Resume Landing Page using HTML CSS using NextJS</title>
-      </Head>
-
-      <body>
-        <nav id="navbar" className="navbar">
-          <a href="#"></a>
+    <main>
+      <header className="topbar">
+        <a className="brand" href="#top" aria-label="Poovarasan S, back to top">PS<span>.</span></a>
+        <nav aria-label="Primary navigation">
+          <a href="#work">Work</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
         </nav>
-        {/* name */}
-        <div className="container">
-          {/* NAVIGATION MENU */}
+        <a className="topbar-email" href="mailto:poov7755@gmail.com">poov7755@gmail.com</a>
+      </header>
 
-          <div className="menu">
-            <a href="#welcome-section" className="menu-icon fas fa-home"></a>
-            <a href="#about" className="menu-icon fas fa-user"></a>
-            <a href="#projects" className="menu-icon fas fa-code"></a>
-            <a href="#experience" className="menu-icon fas fa-briefcase"></a>
-            <a href="#contact" className="menu-icon fas fa-envelope"></a>
+      <section className="hero" id="top">
+        <div className="hero-copy">
+          <p className="eyebrow"><span /> Software Development Engineer</p>
+          <h1>Poovarasan S<span>.</span></h1>
+          <p className="hero-role">I build AI agents and real-time voice applications.</p>
+          <p className="hero-summary">React, TypeScript, Node.js and enterprise AI applications across frontend and backend.</p>
+          <div className="hero-actions">
+            <a className="button-primary" href="#work">Explore my work <span>↓</span></a>
+            <a className="button-text" href="/Poovarasan_S_Resume%20.pdf" target="_blank" rel="noreferrer">View resume <span>↗</span></a>
           </div>
-
-          {/* MAIN "WINDOW" */}
-
-          <div className="portfolio">
-            {/* HEADER SECTION */}
-
-            <section className="header">
-              <img
-                className="header-img"
-                src="/1718880645110.jpg"
-                // src="https://images.pexels.com/photos/2389349/pexels-photo-2389349.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
-                alt=""
-              />
-              <h1>Poovarasan S</h1>
-              <h2>Software Developer</h2>
-              <div className="socials">
-                <a
-                  href="https://www.linkedin.com/in/poovarasan-s-21301a242"
-                  target="_blank"
-                  className="fab fa-linkedin-in"
-                  id="profile-link"
-                ></a>
-                <a
-                  href="https://github.com/PoovarasanSundaramoorthi"
-                  target="_blank"
-                  className="fab fa-github"
-                ></a>
-                <a
-                  href="https://stackoverflow.com/users/20730213/poovarasan-s?tab=profile"
-                  target="_blank"
-                  className="fab fa-codepen"
-                ></a>
-              </div>
-              <a href="/Poovarasan.docx" target="_blank" className="cta">
-                DownIoad CV
-              </a>
-            </section>
-
-            {/* CONTENT SECTION */}
-
-            <div className="content">
-              {/* HOME */}
-
-              <section className="content-card home" id="welcome-section">
-                <h1>Hello, I am Poovarasan</h1>
-              </section>
-
-              {/* ABOUT ME */}
-
-              <section className="content-card about" id="about">
-                <h1>About me</h1>
-                <div className="about-item about-me">
-                  <p>
-                    Hello! I am Poovarasan, a frontend developer passionate about creating engaging and user-friendly
-                    websites. With 2 years of experience in the field, I specialize in HTML, CSS, and Bootstrap, along
-                    with frameworks like React, React Native and NextJs. I love solving problems and collaborating with
-                    teams to build intuitive interfaces. Continuous learning is important to me, and I stay up-to-date
-                    with the latest industry trends and tools. I enjoy bringing designs to life and optimizing user
-                    experiences. Lets connect and bring your digital ideas to reality!
-                  </p>
-                  <p>
-                    I am a lifelong learner and continuously keep up with the latest trends and advancements in frontend
-                    development. I enjoy exploring new frameworks, tools, and best practices to enhance my skill set and
-                    deliver cutting-edge solutions.
-                  </p>
-                  <p>
-                    My focus on the backend side lies in working with Express.js, a powerful and flexible Node.js
-                    framework. I have built RESTful APIs, implemented middleware, and integrated various libraries and
-                    packages to create efficient and secure server-side functionality.
-                  </p>
-                </div>
-                <div className="col-2">
-                  <div className="about-item skills">
-                    <h1>Skills</h1>
-                    <span className="skill">Node JS</span>
-                    <span className="skill">React</span>
-                    <span className="skill">Next JS</span>
-                    <span className="skill">Express</span>
-                    <span className="skill">Rest API</span>
-                    <span className="skill">Sequelize</span>
-                    <span className="skill">MYSQL</span>
-                    <span className="skill">PostgreSQL</span>
-                    <span className="skill">MongoDB</span>
-                    <span className="skill">HTML</span>
-                    <span className="skill">CSS</span>
-                    <span className="skill">AWS</span>
-                    <span className="skill">GCP</span>
-                    <span className="skill">Vercel</span>
-                    <span className="skill">Heroku</span>
-                    <span className="skill">Render</span>
-                    <span className="skill">SASS</span>
-                    <span className="skill">Sengrid</span>
-                    <span className="skill">Git</span>
-                    <span className="skill">Git Lab</span>
-                    <span className="skill">Git Hub</span>
-
-
-                    <span className="skill">Bootstrap</span>
-                    <span className="skill">MUI</span>
-                  </div>
-
-                  <div className="about-item languages">
-                    <h1>Languages</h1>
-                    <div className="language">
-                      <p>Tamil</p>
-                      <span className="bar">
-                        <span className="tamil"></span>
-                      </span>
-                    </div>
-                    <div className="language">
-                      <p>English</p>
-                      <span className="bar">
-                        <span className="english"></span>
-                      </span>
-                    </div>
-                    {/* <div className="language">
-                      <p>french</p>
-                      <span className="bar">
-                        <span className="french"></span>
-                      </span>
-                    </div> */}
-                  </div>
-                </div>
-              </section>
-
-              {/* PROJECTS */}
-
-              <section className="content-card projects" id="projects">
-                <h1>Projects</h1>
-                <div className="col-2 project-list">
-                  <div className="project-tile">
-                    <img
-                      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWdI-E54dTNQRCNTOOkFGKsyzq6hhBw-nWWTjSP_02aTvYeeZ39o2OuKKJ5pWHAdI15Sk&usqp=CAU"
-                      alt="Kharpi"
-                    />
-                    <div className="overlay">
-                      <div className="project-description">
-                        <h3>Kharpi</h3>
-                        <p>
-                          Kharpi is an online Web application. they provide all the extra curricular activity courses for
-                          the children, All childrenss quiz and homework is maintained by this application.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="project-tile">
-                    <img
-                      src="https://www.simplilearn.com/ice9/free_resources_article_thumb/Top_Productivity_Tools_to_Get_You_More_Time.jpg"
-                      alt="Relisafe"
-                    />
-                    <div className="overlay">
-                      <div className="project-description">
-                        <h3>Relisafe</h3>
-                        <p>
-                          Its a Web based Tool application. Maintain to spare parts analytical calculations.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="project-tile">
-                    <img
-                      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRC5OxKfHoBSr_kw2wsHdfpbpVUKt9vSYilbw&usqp=CAU"
-                      alt="Shanthi Jewellers"
-                    />
-                    <div className="overlay">
-                      <div className="project-description">
-                        <h3>Shanthi Jewellers</h3>
-                        <p>
-                          Its a Android Application. Attendance (face-recognition) , Jewellery Making Details, Ads, expenses Other Details maintained.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="project-tile">
-                    <img
-                      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYdidzPx9sphgg2s8CyPyVF-m1aSr-yTN2Mg&usqp=CAU"
-                      alt="Saloon App"
-                    />
-                    <div className="overlay">
-                      <div className="project-description">
-                        <h3>Saloon App</h3>
-                        <p>
-                          Its a Android Application. Customers Booking appoinments, cheat allocation, waiting time, offers, stripe online Payment and administration details Maintaing.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <a href="https://github.com/PoovarasanSundaramoorthi">see more...</a>
-              </section>
-
-              {/* EXPERIENCE */}
-
-              <section className="content-card experience" id="experience">
-                <h1>Experience</h1>
-                <div className="timeline">
-                  <div className="timeline-items">
-                    <div className="timeline-item">
-                      <div className="timeline-date">2021 - 2023 </div>
-                      <div className="timeline-content">
-                        <h3>
-                          <a href="https://aviartechservices.com/" target="_blank">
-                            Aviar Technology Services
-                          </a>
-                        </h3>
-                        <p>
-                          I am a dedicated and passionate full-stack developer with expertise in both front-end and
-                          back-end technologies. With 1.8 years of experience in the industry, I have successfully
-                          delivered robust and scalable web applications.
-                        </p>
-                        <p>Professional in MERN stack developement</p>
-                      </div>
-                      <div className="counting-date">
-                        <div className="counting-date__item">
-                          <p className="counting-date__value">{years}</p>
-                          <p className="counting-date__label">Years</p>
-                        </div>
-                        <div className="counting-date__item">
-                          <p className="counting-date__value">{months}</p>
-                          <p className="counting-date__label">Months</p>
-                        </div>
-                        <div className="counting-date__item">
-                          <p className="counting-date__value">{days}</p>
-                          <p className="counting-date__label">Days</p>
-                        </div>
-                      </div>
-                    </div>
-                                        <div className="timeline-item">
-                      <div className="timeline-date">2023 - now</div>
-                      <div className="timeline-content">
-                        <h3>
-                          <a href="https://www.codetez.com/" target="_blank">
-                            Codetez Technology
-                          </a>
-                        </h3>
-                        <p>
-                          Lorem ipsum dolor sit, amet consectetur adipisicing elit. Ab iusto accusantium nostrum
-                          eligendi debitis quisquam. Corporis at voluptatem culpa officia.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </section>
-
-              <section className="content-card experience" id="experience">
-                <h1>Education</h1>
-                <div className="timeline">
-                  <div className="timeline-items">
-                    <div className="timeline-item">
-                      <div className="timeline-date">2016 - 2020</div>
-                      <div className="timeline-content">
-                        <h3>SKP Engineering College Tiruvannamalai</h3>
-                        <p>Computer Science and Engineering - 6.15 CGPA </p>
-                      </div>
-                    </div>
-                    <div className="timeline-item">
-                      <div className="timeline-date">2014 - 2016</div>
-                      <div className="timeline-content">
-                        <h3>Government Boys Higher Secondary School Kalasapakkam</h3>
-                        <p>
-                          12th Standard <br />
-                          Maths Biology - 70 %
-                        </p>
-                      </div>
-                    </div>
-                    <div className="timeline-item">
-                      <div className="timeline-date">2009 - 2014</div>
-                      <div className="timeline-content">
-                        <h3>Government Boys Higher Secondary School Kalasapakkam</h3>
-                        <p>SSLC - 85 %</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </section>
-              {/* CONTACT */}
-
-              <section className="content-card contact" id="contact">
-                <h1>Contact</h1>
-                <form className="form" id="form" action="#">
-                  <div className="input-box">
-                    <input type="text" className="text-input" name="name" placeholder="Name" required />
-                  </div>
-                  <div className="input-box">
-                    <input type="email" className="text-input" name="email" id="email" placeholder="Email" required />
-                  </div>
-                  <div className="input-box">
-                    <input
-                      type="subject"
-                      className="text-input"
-                      name="subject"
-                      id="subject"
-                      placeholder="Subject"
-                      required
-                    />
-                  </div>
-                  <div className="input-box">
-                    <textarea name="text" className="message" placeholder="Message..." required></textarea>
-                  </div>
-                  <div className="input-box">
-                    <input type="submit" className="submit-btn" id="submit" value="submit" />
-                  </div>
-                </form>
-              </section>
-            </div>
+          <div className="hero-meta">
+            <p><span>Location</span>Chennai, India</p>
+            <p><span>Availability</span>30 days notice</p>
           </div>
         </div>
-        {/* <script src="script.js"></script> */}
-      </body>
-    </html>
+
+        <div className="pipeline-panel" aria-label="Interactive AI voice pipeline">
+          <div className="pipeline-heading"><div><span className="live-dot" /> Live agent pipeline</div><span>Drag to explore</span></div>
+          {webglAvailable ? (
+            <div className="scene-wrap">
+              <VoicePipelineScene onSelect={(node) => setSelectedNode({ id: node.id, label: node.label, detail: node.detail, skills: node.detail })} />
+            </div>
+          ) : (
+            <div className="pipeline-fallback" role="img" aria-label="AI voice pipeline diagram">
+              {pipelineNodes.map((node, index) => (
+                <button key={node.id} onClick={() => setSelectedNode(node)} className={selectedNode.id === node.id ? "active" : ""}><span>{index + 1}</span>{node.label}</button>
+              ))}
+            </div>
+          )}
+          <div className="pipeline-detail" aria-live="polite"><span>{selectedNode.id.toUpperCase()}</span><div><strong>{selectedNode.label}</strong><p>{selectedNode.detail}</p></div></div>
+        </div>
+      </section>
+
+      <section className="about section" id="about">
+        <div className="section-label"><span>01</span> About</div>
+        <div className="about-layout">
+          <h2>Building the bridge between thoughtful interfaces and intelligent systems.</h2>
+          <div className="about-copy"><p>5+ years building scalable web and enterprise AI applications across frontend and backend.</p><p>My production work includes RAG pipelines, multi-agent workflows, real-time voice and chat systems, and LLM integrations.</p></div>
+        </div>
+      </section>
+
+      <section className="skills section" id="skills">
+        <div className="section-label"><span>02</span> Technical expertise</div>
+        <div className="skills-layout">
+          { [
+            ["Interface", ["React", "TypeScript", "JavaScript", "UmiJS", "React Flow", "Ant Design", "Tailwind CSS", "Web Workers"]],
+            ["Platform", ["Node.js", "Express", "Python", "FastAPI", "REST APIs", "JWT", "Webhooks"]],
+            ["Intelligence", ["AI agents", "RAG", "MCP tools", "OpenAI", "Gemini", "Bedrock", "vLLM", "Arize Phoenix", "OpenTelemetry", "LLM-as-a-judge"]],
+            ["Real-time", ["MongoDB", "MySQL", "PostgreSQL", "Qdrant", "LiveKit", "WebRTC", "SSE", "Socket.IO", "Twilio", "SIP", "Deepgram", "ElevenLabs", "Cartesia"]],
+          ].map(([title, items]) => (
+            <article className="skill-row" key={String(title)}><h3>{title}</h3><div>{(items as string[]).map((item) => <span key={item}>{item}</span>)}</div></article>
+          ))}
+        </div>
+      </section>
+
+      <section className="projects section" id="work">
+        <div className="section-label"><span>03</span> Selected work</div>
+        <div className="project-list">
+          <article className="project-row"><div className="project-index">01</div><div><p className="project-type">AI platform</p><h2>Enterprise AI Agent and RAG Platform</h2></div><p>Multi-agent configuration, dataset ingestion and retrieval testing, React Flow workflow builder, MCP connectors and streaming chat.</p></article>
+          <article className="project-row"><div className="project-index">02</div><div><p className="project-type">Voice system</p><h2>Real-Time Voice Agent and Batch Calling</h2></div><p>Multi-language speech settings, LiveKit voice widget, batch-call CSV validation, call history and recording analysis.</p></article>
+          <article className="project-row"><div className="project-index">03</div><div><p className="project-type">Observability</p><h2>Observability and Auto QA Scorecard</h2></div><p>Arize Phoenix trace inspection and LLM-as-a-judge scorecards with pass rates and review queues.</p></article>
+        </div>
+      </section>
+
+      <section className="experience section" id="experience">
+        <div className="section-label"><span>04</span> Experience</div>
+        <div className="timeline">
+          <article><time>2025 — Present</time><div><h2>Contus Tech</h2><h3>Software Development Engineer</h3><p>Own frontend architecture for an enterprise AI agent and voice platform. Integrated 8+ LLM providers. Collaborated on FastAPI and MongoDB endpoints.</p></div></article>
+          <article><time>2023 — 2024</time><div><h2>Codetez Technology</h2><h3>MERN Stack Developer</h3><p>Built React modules and integrated Node.js and Express REST services, including authentication.</p></div></article>
+          <article><time>2021 — 2023</time><div><h2>Aviar Technology Services</h2><h3>MERN Stack Developer</h3><p>Built React features and data views, and integrated REST APIs with MongoDB.</p></div></article>
+        </div>
+      </section>
+
+      <section className="education section">
+        <div className="section-label"><span>05</span> Education</div>
+        <div className="education-row"><time>2016 — 2020</time><h2>B.E. Computer Science and Engineering</h2></div>
+      </section>
+
+      <footer className="contact" id="contact">
+        <p className="eyebrow"><span /> Open to suitable opportunities</p>
+        <h2>Let&apos;s build something<br />intelligent.</h2>
+        <a className="contact-link" href="mailto:poov7755@gmail.com">poov7755@gmail.com <span>↗</span></a>
+        <div className="footer-links"><a href="https://linkedin.com/in/poovarasan-s-13a8742b9" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://github.com/PoovarasanSundaramoorthi" target="_blank" rel="noreferrer">GitHub</a><span>Chennai, India · 30 days notice</span></div>
+      </footer>
+    </main>
   );
 }
 
-export default Resume;
+export default Portfolio;
